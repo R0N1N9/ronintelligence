@@ -77,6 +77,9 @@ main { padding: 0 var(--gutter); max-width: 84rem; margin: 0 auto; }
 }
 .wordmark { font: 600 1.4rem/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
 .wordmark::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.5em; background: var(--accent); }
+.brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.1rem 0.7rem; }
+.by { font: 500 0.9rem/1 var(--mono); letter-spacing: 0.04em; color: var(--ink-soft); padding: 0.5rem 0; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.3em; }
+.by:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .site-header nav { display: flex; gap: 1.3rem; font: 500 0.9rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
 .site-header nav a { color: var(--ink); text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; }
 .site-header nav a:hover { border-bottom-color: var(--accent); }

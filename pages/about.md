@@ -7,7 +7,7 @@ summary: What Ronintelligence is, how each brief is researched with AI and check
 
 Ronintelligence publishes plain-language briefs on subjects that matter to people who spend their lives outdoors and on the road: public land, water, air and, now and then, the wider world.
 
-It is the research side of [RoninRecon](https://roninrecon.com), where the photography and drone work lives.
+It is by [RoninSec](https://roninsec.org/), and is the research side of [RoninRecon](https://roninrecon.com), where the photography and drone work lives.
 
 ## How a brief is put together
 

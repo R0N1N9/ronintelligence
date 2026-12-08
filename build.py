@@ -164,7 +164,10 @@ def page(title, description, body, root, path, kind="website", extra_head=""):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="wordmark" href="{root}">Ronintelligence</a>
+  <div class="brand">
+    <a class="wordmark" href="{root}">Ronintelligence</a>
+    <a class="by" href="https://roninsec.org/">by RoninSec</a>
+  </div>
   <nav aria-label="Site">
     <a href="{root}">Board</a>
     <a href="{root}about/">Method</a>
@@ -178,7 +181,7 @@ def page(title, description, body, root, path, kind="website", extra_head=""):
 {body}
 </main>
 <footer class="site-footer">
-  <p>Ronintelligence is written from the road by Ronin, the photographer and drone pilot behind <a href="https://roninrecon.com">RoninRecon</a>. Every brief is built from open sources.</p>
+  <p>Ronintelligence is by <a href="https://roninsec.org/">RoninSec</a>, written from the road by Ronin, the photographer and drone pilot behind <a href="https://roninrecon.com">RoninRecon</a>. Every brief is built from open sources.</p>
   <p><a href="{root}feed.xml">Subscribe by RSS</a> <a href="https://github.com/R0N1N9/ronintelligence/issues">Report an error</a> <a href="{root}about/">How briefs are made</a></p>
 </footer>
 {THEME_UI}
