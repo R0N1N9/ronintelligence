@@ -16,6 +16,7 @@
   --water: #0a5c70;
   --air: #56616b;
   --world: #99316f;
+  --sec: #9A2F2B;
 }
 :root[data-theme="dark"] {
   --bg: #0d1419;
@@ -32,6 +33,7 @@
   --water: #6fd0de;
   --air: #a9b6c2;
   --world: #e07db4;
+  --sec: #C9524D;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
@@ -39,6 +41,7 @@
     --grid: rgba(160, 190, 200, 0.055); --ink: #d9e2e3; --ink-soft: #93a4ab;
     --accent: #e8a33d; --link: #6fd0de; --terrain: rgba(232, 163, 61, 0.3);
     --land: #e8a33d; --water: #6fd0de; --air: #a9b6c2; --world: #e07db4;
+    --sec: #C9524D;
   }
 }
 :root {
@@ -80,6 +83,8 @@ main { padding: 0 var(--gutter); max-width: 84rem; margin: 0 auto; }
 .brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.1rem 0.7rem; }
 .by { font: 500 0.9rem/1 var(--mono); letter-spacing: 0.04em; color: var(--ink-soft); padding: 0.5rem 0; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.3em; }
 .by:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.rs { font-weight: inherit; color: var(--ink); }
+.rs span { color: var(--sec); }
 .site-header nav { display: flex; gap: 1.3rem; font: 500 0.9rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
 .site-header nav a { color: var(--ink); text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; }
 .site-header nav a:hover { border-bottom-color: var(--accent); }

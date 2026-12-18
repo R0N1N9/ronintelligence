@@ -166,7 +166,7 @@ def page(title, description, body, root, path, kind="website", extra_head=""):
 <header class="site-header">
   <div class="brand">
     <a class="wordmark" href="{root}">Ronintelligence</a>
-    <a class="by" href="https://roninsec.org/">by RoninSec</a>
+    <a class="by" href="https://roninsec.org/">by <b class="rs">Ronin<span>Sec</span></b></a>
   </div>
   <nav aria-label="Site">
     <a href="{root}">Board</a>
