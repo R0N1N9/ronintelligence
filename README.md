@@ -18,7 +18,19 @@ Plain-language field briefs on land, water, air and the wider world. A static si
 
 3. Commit to `main`. GitHub builds and publishes the site.
 
-`topic` is one of Land, Water, Air or World (the legend in `build.py`). Add `featured: yes` to put a brief at the top of the home page among briefs with the same date. Add `updated: YYYY-MM-DD` when you correct one.
+`topic` is one of Land, Water, Air, World or Organizations (the legend in `build.py`). Add `featured: yes` to put a brief at the top of the home page among briefs with the same date. Add `updated: YYYY-MM-DD` when you correct one.
+
+## Briefs with numbered sources
+
+Cite a source with `[^1]` in the text, and describe it at the end of the file:
+
+```
+[^1]: "the exact words quoted" [Name of the source](https://example.com/), who published it. Saved 2027-01-15.
+```
+
+These become a Sources section with links both ways. Two more header lines are optional: `drafted_with:` names the tool that wrote the draft (Claude if left out), and `sources_checked:` gives the number of sources. Put `{: .call }` on the line under a likelihood, such as `*Likely, moderate confidence.*`, to set it apart.
+
+This repository is public, so drafts and pull requests here can be read by anyone. Finish reviewing a brief before pushing it.
 
 ## Preview on your own computer
 

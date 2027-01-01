@@ -29,6 +29,7 @@ TOPICS = {
     "Water": "water",
     "Air": "haze",
     "World": "revision",
+    "Organizations": "orgs",
 }
 
 
@@ -45,7 +46,7 @@ def read_doc(path):
 
 
 def render(body):
-    md = markdown.Markdown(extensions=["tables", "toc", "sane_lists", "smarty"])
+    md = markdown.Markdown(extensions=["tables", "toc", "sane_lists", "smarty", "footnotes", "attr_list"])
     out = md.convert(body)
     out = out.replace("<table>", '<div class="table-scroll"><table>').replace("</table>", "</table></div>")
     # The bottom line gets its own panel: it is the part most readers need.
@@ -56,7 +57,10 @@ def render(body):
         count=1,
         flags=re.S,
     )
+    out = out.replace('<div class="footnote">\n<hr />', '<div class="footnote">\n<h2 id="sources">Sources</h2>')
     sections = [(t["id"], t["name"]) for t in md.toc_tokens if t["level"] == 2]
+    if 'id="sources"' in out and "sources" not in dict(sections):
+        sections.append(("sources", "Sources"))
     return out, sections
 
 
@@ -194,6 +198,11 @@ def legend(topic):
     return f'<span class="legend legend-{TOPICS.get(topic, "contour")}">{html.escape(topic)}</span>'
 
 
+def basis(b):
+    n = b.get("sources_checked")
+    return f"{html.escape(n)} open sources, quoted below" if n else "Open sources, linked below"
+
+
 def panel_head(b):
     return f'<div class="panel-head">{legend(b["topic"])}<span class="ref">{html.escape(b.get("ref", ""))}</span></div>'
 
@@ -238,8 +247,8 @@ def main():
     <h1>{html.escape(b["title"])}</h1>
     <dl class="readout">
       <div><dt>Information as of</dt><dd><time datetime="{b["date"]}">{b["date"]}</time></dd></div>
-      <div><dt>Basis</dt><dd>Open sources, linked below</dd></div>
-      <div><dt>Drafted with</dt><dd>Claude (AI), checked by Ronin</dd></div>
+      <div><dt>Basis</dt><dd>{basis(b)}</dd></div>
+      <div><dt>Drafted with</dt><dd>{html.escape(b.get("drafted_with", "Claude (AI)"))}, checked by Ronin</dd></div>
     </dl>
   </header>
   <div class="brief-layout">
@@ -265,7 +274,7 @@ def main():
     </li>"""
 
     cards = card(briefs[0], "card-lead") + "".join(card(b) for b in briefs[1:])
-    keys = "".join(f"<li>{legend(t)}</li>" for t in TOPICS)
+    keys = "".join(f"<li>{legend(t)}</li>" for t in TOPICS if any(b["topic"] == t for b in briefs))
     home = f"""<section class="masthead panel">
   <div class="terrain" aria-hidden="true"></div>
   <div class="masthead-text">
