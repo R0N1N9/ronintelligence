@@ -200,7 +200,9 @@ def legend(topic):
 
 def basis(b):
     n = b.get("sources_checked")
-    return f"{html.escape(n)} open sources, quoted below" if n else "Open sources, linked below"
+    if not n:
+        return "Open sources, linked below"
+    return f"{html.escape(n)} open source{'' if n == '1' else 's'}, quoted below"
 
 
 def panel_head(b):
